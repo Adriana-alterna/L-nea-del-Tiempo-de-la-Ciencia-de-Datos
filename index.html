@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Línea del Tiempo - Ciencia de Datos</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+    }
+    h1 {
+      color: #FF6B35;
+      text-align: center;
+      margin: 30px 0;
+    }
+    .timeline {
+      position: relative;
+      margin: 0 auto;
+      padding: 20px 0;
+      max-width: 900px;
+    }
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background-color: #FF6B35;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+    }
+    .timeline-item {
+      padding: 20px 30px;
+      position: relative;
+      width: 50%;
+    }
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      right: -10px;
+      background-color: #FF6B35;
+      border: 3px solid #fff;
+      top: 20px;
+      border-radius: 50%;
+      z-index: 1;
+    }
+    .left {
+      left: 0;
+    }
+    .right {
+      left: 50%;
+    }
+    .right::after {
+      left: -10px;
+    }
+    .timeline-item h3 {
+      color: orange;
+    }
+    .timeline-item h5 {
+      color: #aaa;
+    }
+    @media screen and (max-width: 768px) {
+      .timeline::after {
+        left: 20px;
+      }
+      .timeline-item {
+        width: 100%;
+        padding-left: 60px;
+        padding-right: 25px;
+      }
+      .timeline-item::after {
+        left: 15px;
+      }
+      .right {
+        left: 0%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Línea del Tiempo de la Ciencia de Datos</h1>
+    <div class="timeline">
+
+      <div class="timeline-item left">
+        <h3>1943</h3>
+        <h5>Neurona de McCulloch y Pitts</h5>
+        <p>Publican "A Logical Calculus...", proponiendo el primer modelo de neurona artificial.</p>
+      </div>
+
+      <div class="timeline-item right">
+        <h3>1960s</h3>
+        <h5>Estadística computacional</h5>
+        <p>Primeros usos de computadoras para análisis estadístico y predicciones económicas.</p>
+      </div>
+
+      <div class="timeline-item left">
+        <h3>1974</h3>
+        <h5>Peter Naur</h5>
+        <p>Introduce el término "Data Science" en su obra "Concise Survey of Computer Methods".</p>
+      </div>
+
+      <div class="timeline-item right">
+        <h3>1977</h3>
+        <h5>Exploratory Data Analysis</h5>
+        <p>John Tukey enfatiza el análisis de datos más allá de los modelos estadísticos.</p>
+      </div>
+
+      <div class="timeline-item left">
+        <h3>1989</h3>
+        <h5>KDD</h5>
+        <p>Primera conferencia sobre Knowledge Discovery in Databases.</p>
+      </div>
+
+      <div class="timeline-item right">
+        <h3>1990s</h3>
+        <h5>Business Intelligence</h5>
+        <p>Las empresas comienzan a usar BI para extraer valor de datos estructurados.</p>
+      </div>
+
+      <div class="timeline-item left">
+        <h3>1997</h3>
+        <h5>Jeff Wu</h5>
+        <p>Propone renombrar la estadística como "Data Science".</p>
+      </div>
+
+      <div class="timeline-item right">
+        <h3>2001</h3>
+        <h5>William Cleveland</h5>
+        <p>Publica "Data Science: An Action Plan...", expandiendo el campo de la estadística.</p>
+      </div>
+
+      <div class="timeline-item left">
+        <h3>2005</h3>
+        <h5>Amazon y Netflix</h5>
+        <p>Se popularizan las recomendaciones personalizadas y la analítica de clientes.</p>
+      </div>
+
+      <div class="timeline-item right">
+        <h3>2008</h3>
+        <h5>Data Scientist</h5>
+        <p>El término se convierte en la profesión emergente más buscada.</p>
+      </div>
+
+      <div class="timeline-item left">
+        <h3>2010s</h3>
+        <h5>Big Data</h5>
+        <p>Se consolida con Hadoop, Spark y el abaratamiento del almacenamiento.</p>
+      </div>
+
+      <div class="timeline-item right">
+        <h3>2012</h3>
+        <h5>Davenport y Patil</h5>
+        <p>Definen al Data Scientist como el "trabajo más sexy del siglo XXI".</p>
+      </div>
+
+      <div class="timeline-item left">
+        <h3>2015</h3>
+        <h5>Deep Learning</h5>
+        <p>Google y otros gigantes impulsan la IA y el aprendizaje profundo.</p>
+      </div>
+
+      <div class="timeline-item right">
+        <h3>2020</h3>
+        <h5>Pandemia</h5>
+        <p>Acelera el uso de IA, analítica y ciberseguridad a nivel global.</p>
+      </div>
+
+      <div class="timeline-item left">
+        <h3>2021</h3>
+        <h5>Nube híbrida y PNL</h5>
+        <p>Avances en contenedores, privacidad diferencial y procesamiento de lenguaje natural.</p>
+      </div>
+
+      <div class="timeline-item right">
+        <h3>Actualidad</h3>
+        <h5>Evolución constante</h5>
+        <p>La ciencia de datos se aplica en biología, medicina, humanidades e IA generativa.</p>
+      </div>
+
+    </div>
+  </div>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white text-center py-3">
+         Hecho con ❤️ por Adriana Ávalos Vargas | <a href="https://github.com/Adriana-alterna" class="text-white" target="_blank">Mi GitHub</a>
+        </footer>
+    </div>
+
+   
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
