@@ -4,198 +4,260 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Línea del Tiempo - Ciencia de Datos</title>
-  <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
     body {
-      background-color: #000;
-      color: #fff;
+      background-color: #0b0b0b;
+      color: #f5f5f5;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
     }
-    h1 {
+    .titulo-principal {
       color: #FF6B35;
       text-align: center;
-      margin: 30px 0;
+      margin: 50px 0 10px 0;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .subtitulo-header {
+      text-align: center;
+      color: #888;
+      margin-bottom: 50px;
     }
     .timeline {
       position: relative;
       margin: 0 auto;
-      padding: 20px 0;
-      max-width: 900px;
+      padding: 40px 0;
+      max-width: 1000px;
     }
+    /* Línea central */
     .timeline::after {
       content: '';
       position: absolute;
       width: 4px;
-      background-color: #FF6B35;
+      background: linear-gradient(to bottom, #FF6B35, #ffb74d, #9c27b0);
       top: 0;
       bottom: 0;
       left: 50%;
       margin-left: -2px;
+      border-radius: 10px;
     }
     .timeline-item {
-      padding: 20px 30px;
+      padding: 10px 40px;
       position: relative;
       width: 50%;
+      box-sizing: border-box;
     }
+    /* El círculo en la línea */
     .timeline-item::after {
       content: '';
       position: absolute;
-      width: 20px;
-      height: 20px;
-      right: -10px;
-      background-color: #FF6B35;
-      border: 3px solid #fff;
-      top: 20px;
+      width: 24px;
+      height: 24px;
+      right: -12px;
+      background-color: #0b0b0b;
+      border: 4px solid #FF6B35;
+      top: 25px;
       border-radius: 50%;
       z-index: 1;
+      transition: all 0.3s ease;
     }
-    .left {
-      left: 0;
+    .right::after { left: -12px; }
+
+    .left { left: 0; text-align: right; }
+    .right { left: 50%; text-align: left; }
+
+    /* Tarjetas de contenido */
+    .content-box {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px solid #333;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .right {
-      left: 50%;
-    }
-    .right::after {
-      left: -10px;
+    .content-box:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 20px rgba(255, 107, 53, 0.2);
+      border-color: #FF6B35;
     }
     .timeline-item h3 {
-      color: orange;
+      color: #FF6B35;
+      font-weight: bold;
+      margin-bottom: 5px;
     }
     .timeline-item h5 {
-      color: #aaa;
+      color: #ffb74d;
+      font-size: 1.1rem;
     }
+    .timeline-item p {
+      font-size: 0.95rem;
+      color: #ccc;
+      margin-bottom: 0;
+    }
+
+    /* Responsive */
     @media screen and (max-width: 768px) {
-      .timeline::after {
-        left: 20px;
-      }
+      .timeline::after { left: 31px; }
       .timeline-item {
         width: 100%;
-        padding-left: 60px;
+        padding-left: 70px;
         padding-right: 25px;
+        text-align: left;
       }
-      .timeline-item::after {
-        left: 15px;
-      }
-      .right {
-        left: 0%;
-      }
+      .timeline-item::after { left: 19px; }
+      .right { left: 0%; }
+    }
+
+    footer {
+      background-color: #111;
+      border-top: 1px solid #333;
+      padding: 30px 0;
+      margin-top: 50px;
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <h1>Línea del Tiempo de la Ciencia de Datos</h1>
+    <h1 class="titulo-principal">Historia de la Ciencia de Datos</h1>
+    <p class="subtitulo-header">De los modelos teóricos a la Inteligencia Agéntica (1943 - 2026)</p>
+    
     <div class="timeline">
 
       <div class="timeline-item left">
-        <h3>1943</h3>
-        <h5>Neurona de McCulloch y Pitts</h5>
-        <p>Publican "A Logical Calculus...", proponiendo el primer modelo de neurona artificial.</p>
+        <div class="content-box">
+          <h3>1943</h3>
+          <h5>Neurona de McCulloch y Pitts</h5>
+          <p>Se publica el primer modelo matemático de una neurona artificial, sentando las bases de las redes neuronales.</p>
+        </div>
       </div>
 
       <div class="timeline-item right">
-        <h3>1960s</h3>
-        <h5>Estadística computacional</h5>
-        <p>Primeros usos de computadoras para análisis estadístico y predicciones económicas.</p>
+        <div class="content-box">
+          <h3>1950</h3>
+          <h5>El Test de Turing</h5>
+          <p>Alan Turing propone una prueba de comunicación para determinar si una máquina tiene una conducta inteligente.</p>
+        </div>
       </div>
 
       <div class="timeline-item left">
-        <h3>1974</h3>
-        <h5>Peter Naur</h5>
-        <p>Introduce el término "Data Science" en su obra "Concise Survey of Computer Methods".</p>
+        <div class="content-box">
+          <h3>1960s</h3>
+          <h5>Estadística Computacional</h5>
+          <p>Primeros usos masivos de computadoras para el análisis de grandes censos y predicciones económicas estatales.</p>
+        </div>
       </div>
 
       <div class="timeline-item right">
-        <h3>1977</h3>
-        <h5>Exploratory Data Analysis</h5>
-        <p>John Tukey enfatiza el análisis de datos más allá de los modelos estadísticos.</p>
+        <div class="content-box">
+          <h3>1974</h3>
+          <h5>Acuñación del Término</h5>
+          <p>Peter Naur publica "Concise Survey of Computer Methods", usando formalmente el término <strong>Data Science</strong>.</p>
+        </div>
       </div>
 
       <div class="timeline-item left">
-        <h3>1989</h3>
-        <h5>KDD</h5>
-        <p>Primera conferencia sobre Knowledge Discovery in Databases.</p>
+        <div class="content-box">
+          <h3>1977</h3>
+          <h5>Exploratory Data Analysis (EDA)</h5>
+          <p>John Tukey revoluciona la estadística al proponer que los científicos deben explorar los datos antes de aplicar modelos.</p>
+        </div>
       </div>
 
       <div class="timeline-item right">
-        <h3>1990s</h3>
-        <h5>Business Intelligence</h5>
-        <p>Las empresas comienzan a usar BI para extraer valor de datos estructurados.</p>
+        <div class="content-box">
+          <h3>1989</h3>
+          <h5>Nace KDD</h5>
+          <p>Primera conferencia sobre "Knowledge Discovery in Databases", marcando el inicio de la minería de datos moderna.</p>
+        </div>
       </div>
 
       <div class="timeline-item left">
-        <h3>1997</h3>
-        <h5>Jeff Wu</h5>
-        <p>Propone renombrar la estadística como "Data Science".</p>
+        <div class="content-box">
+          <h3>1990s</h3>
+          <h5>Business Intelligence (BI)</h5>
+          <p>Las organizaciones comienzan a transformar datos estructurados en dashboards para la toma de decisiones estratégicas.</p>
+        </div>
       </div>
 
       <div class="timeline-item right">
-        <h3>2001</h3>
-        <h5>William Cleveland</h5>
-        <p>Publica "Data Science: An Action Plan...", expandiendo el campo de la estadística.</p>
+        <div class="content-box">
+          <h3>2001</h3>
+          <h5>Data Science como Disciplina</h5>
+          <p>William Cleveland publica el plan de acción para convertir la ciencia de datos en una disciplina independiente de la estadística.</p>
+        </div>
       </div>
 
       <div class="timeline-item left">
-        <h3>2005</h3>
-        <h5>Amazon y Netflix</h5>
-        <p>Se popularizan las recomendaciones personalizadas y la analítica de clientes.</p>
+        <div class="content-box">
+          <h3>2008</h3>
+          <h5>La Profesión Emerge</h5>
+          <p>DJ Patil (LinkedIn) y Jeff Hammerbacher (Facebook) formalizan el título de "Data Scientist" como rol corporativo.</p>
+        </div>
       </div>
 
       <div class="timeline-item right">
-        <h3>2008</h3>
-        <h5>Data Scientist</h5>
-        <p>El término se convierte en la profesión emergente más buscada.</p>
+        <div class="content-box">
+          <h3>2012</h3>
+          <h5>El Trabajo más Sexy</h5>
+          <p>Harvard Business Review publica el famoso artículo que catapulta la carrera a nivel global.</p>
+        </div>
       </div>
 
       <div class="timeline-item left">
-        <h3>2010s</h3>
-        <h5>Big Data</h5>
-        <p>Se consolida con Hadoop, Spark y el abaratamiento del almacenamiento.</p>
+        <div class="content-box">
+          <h3>2017</h3>
+          <h5>Revolución del "Transformer"</h5>
+          <p>Google publica el paper "Attention is All You Need", permitiendo el desarrollo de los modelos de lenguaje modernos (LLMs).</p>
+        </div>
       </div>
 
       <div class="timeline-item right">
-        <h3>2012</h3>
-        <h5>Davenport y Patil</h5>
-        <p>Definen al Data Scientist como el "trabajo más sexy del siglo XXI".</p>
+        <div class="content-box">
+          <h3>2020 - 2021</h3>
+          <h5>Pandemia y Nube Híbrida</h5>
+          <p>La digitalización forzada acelera el uso de analítica avanzada, procesamiento de lenguaje natural y ciberseguridad.</p>
+        </div>
       </div>
 
       <div class="timeline-item left">
-        <h3>2015</h3>
-        <h5>Deep Learning</h5>
-        <p>Google y otros gigantes impulsan la IA y el aprendizaje profundo.</p>
+        <div class="content-box">
+          <h3>2022</h3>
+          <h5>Momento ChatGPT</h5>
+          <p>OpenAI democratiza la IA generativa, cambiando para siempre cómo los humanos interactúan con los datos.</p>
+        </div>
       </div>
 
       <div class="timeline-item right">
-        <h3>2020</h3>
-        <h5>Pandemia</h5>
-        <p>Acelera el uso de IA, analítica y ciberseguridad a nivel global.</p>
+        <div class="content-box">
+          <h3>2024</h3>
+          <h5>IA Agéntica y RAG</h5>
+          <p>La ciencia de datos se enfoca en agentes autónomos que ejecutan tareas y sistemas de recuperación aumentada de información.</p>
+        </div>
       </div>
 
       <div class="timeline-item left">
-        <h3>2021</h3>
-        <h5>Nube híbrida y PNL</h5>
-        <p>Avances en contenedores, privacidad diferencial y procesamiento de lenguaje natural.</p>
-      </div>
-
-      <div class="timeline-item right">
-        <h3>Actualidad</h3>
-        <h5>Evolución constante</h5>
-        <p>La ciencia de datos se aplica en biología, medicina, humanidades e IA generativa.</p>
+        <div class="content-box">
+          <h3>2026</h3>
+          <h5>IA Soberana y Cuántica</h5>
+          <p>Enfoque en privacidad total, modelos locales eficientes y los primeros experimentos prácticos en Data Science Cuántica.</p>
+        </div>
       </div>
 
     </div>
   </div>
 
-        <!-- Footer -->
-        <footer class="bg-dark text-white text-center py-3">
-         Hecho con ❤️ por Adriana Ávalos Vargas | <a href="https://github.com/Adriana-alterna" class="text-white" target="_blank">Mi GitHub</a>
-        </footer>
+  <footer class="text-white text-center">
+    <div class="container">
+      <p>Hecho con ❤️ por <strong>Adriana Ávalos Vargas</strong></p>
+      <a href="https://github.com/Adriana-alterna" class="btn btn-outline-light btn-sm" target="_blank">
+        <i class="bi bi-github"></i> Visitar Mi GitHub
+      </a>
+      <p class="mt-3" style="font-size: 0.8rem; color: #666;">Basado en hitos históricos de la computación y analítica avanzada.</p>
     </div>
+  </footer>
 
-   
-
-  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
